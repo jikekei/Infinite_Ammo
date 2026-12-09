@@ -4,7 +4,7 @@
 
 - .NET SDK 与 .NET Framework 4.8 Developer Pack；共享逻辑测试使用 .NET 10 SDK。
 - EXILED 版：EXILED 9.5.0 和匹配的游戏程序集。
-- LabAPI 版：LabAPI 1.1.7 和配套专服 `SCPSL_Data/Managed` 文件。
+- LabAPI 版：使用目标版本专服的 SCPSL_Data/Managed 目录。
 
 游戏及框架 DLL 由本机提供，不提交到仓库，也不会复制到插件输出目录。不要混用不同游戏版本的程序集。
 
@@ -26,6 +26,14 @@ dotnet build Infinite_Ammo.sln -c Release
 ```
 
 输出分别位于 `src/Exiled/bin/Release/net48/Infinite_Ammo.Exiled.dll` 和 `src/LabApi/bin/Release/net48/Infinite_Ammo.LabApi.dll`。若编译器服务遇到输出权限问题，可添加 `-p:UseSharedCompilation=false`。
+
+### SCP:SL 15.0 Public Beta（仅 LabAPI）
+
+15.0 将游戏类型移入 Northwood.SCPSL.dll，ItemType 也移入 InventorySystem.Items。项目会根据 Managed 目录里的程序集自动选择引用。旧版稳定服仍使用 Assembly-CSharp.dll。两边应各自编译，不要混用成品。
+
+    dotnet build src/LabApi/Infinite_Ammo.LabApi.csproj -c Release -p:LabApiGameManagedDir="D:\SCPServer-15Beta\SCPSL_Data\Managed" -o outputs/scpsl-15-beta
+
+将输出的 Infinite_Ammo.LabApi.dll 放到对应测试服的 LabAPI 插件目录。此构建命令不构建 EXILED。
 
 ## 测试
 

@@ -1,5 +1,8 @@
 using LabApi.Features.Wrappers;
 using PlayerRoles;
+#if SCPSL_15
+using ItemType = InventorySystem.Items.ItemType;
+#endif
 
 namespace Infinite_Ammo.LabApi
 {

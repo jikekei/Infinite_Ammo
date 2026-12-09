@@ -2,15 +2,17 @@
   <PropertyGroup>
     <AssemblyName>Infinite_Ammo.LabApi</AssemblyName>
     <RootNamespace>Infinite_Ammo.LabApi</RootNamespace>
+    <DefineConstants Condition="Exists('$(LabApiGameManagedDir)\Northwood.SCPSL.dll')">$(DefineConstants);SCPSL_15</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
     <Reference Include="LabApi"><HintPath>$(LabApiGameManagedDir)\LabApi.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Assembly-CSharp"><HintPath>$(LabApiGameManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp" Condition="!Exists('$(LabApiGameManagedDir)\Northwood.SCPSL.dll')"><HintPath>$(LabApiGameManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Northwood.SCPSL" Condition="Exists('$(LabApiGameManagedDir)\Northwood.SCPSL.dll')"><HintPath>$(LabApiGameManagedDir)\Northwood.SCPSL.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(LabApiGameManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Mirror"><HintPath>$(LabApiGameManagedDir)\Mirror.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="CheckReferences" BeforeTargets="ResolveReferences">
-    <Error Condition="!Exists('$(LabApiGameManagedDir)\LabApi.dll')" Text="Set LabApiGameManagedDir to the SCP:SL Managed directory containing LabAPI 1.1.7." />
+    <Error Condition="!Exists('$(LabApiGameManagedDir)\LabApi.dll')" Text="Set LabApiGameManagedDir to the SCP:SL Managed directory containing the matching LabApi.dll." />
   </Target>
 </Project>

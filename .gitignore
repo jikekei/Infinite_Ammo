@@ -6,3 +6,5 @@
 *.user
 *.suo
 artifacts/
+/outputs/
+/tmp/
